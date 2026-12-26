@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Distribuidora Lucero — 1168843269</title>
+  <style>
+    :root {
+      --bg: #111317;
+      --bg-2: #181c22;
+      --surface: #1f242d;
+      --surface-2: #282f3b;
+      --border: #3a4250;
+      --text: #f3f4f6;
+      --muted: #a1a8b5;
+      --copper: #d9823b;
+      --copper-light: #f0a45d;
+      --steel: #7c8b9e;
+      --ok: #22c55e;
+      --danger: #ef4444;
+      --offer: #ea580c;
+      --radius: 12px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      color: var(--text);
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 50% 10%, rgba(217, 130, 59, 0.14), transparent 45%),
+        repeating-linear-gradient(
+          35deg,
+          rgba(217, 130, 59, 0.045) 0px,
+          rgba(217, 130, 59, 0.045) 2px,
+          rgba(124, 139, 158, 0.03) 2px,
+          rgba(124, 139, 158, 0.03) 6px
+        ),
+        var(--bg);
+    }
+    button, input, select, textarea { font: inherit; color: inherit; }
+    button { cursor: pointer; border: none; border-radius: 8px; transition: 0.15s ease; }
+    .hidden { display: none !important; }
+
+    /* AUTH */
+    .login-wrap {
+      min-height: 100vh; display: flex; align-items: center; justify-content: center;
+      padding: 20px;
+    }
+    .login-card {
+      width: 100%; max-width: 450px;
+      background: linear-gradient(180deg, rgba(31, 36, 45, 0.96), rgba(20, 24, 30, 0.98));
+      border: 2px solid var(--copper);
+      box-shadow: 0 0 0 1px rgba(124, 139, 158, 0.35), 0 22px 50px rgba(0, 0, 0, 0.65);
+      border-radius: 18px; padding: 26px;
+    }
+    .brand { display: flex; align-items: center; gap: 14px; margin-bottom: 18px; }
+    .logo-emblem {
+      width: 72px; height: 72px; border-radius: 50%; flex-shrink: 0;
+      border: 2px solid var(--copper-light); background: #14181f;
+      box-shadow: 0 0 18px rgba(217, 130, 59, 0.25);
+      display: grid; place-items: center; overflow: hidden;
+    }
+    .logo-emblem-sm {
+      width: 46px; height: 46px; border-radius: 50%; flex-shrink: 0;
+      border: 2px solid var(--copper); background: #14181f;
+      display: grid; place-items: center; overflow: hidden;
+    }
+    .brand-title {
+      font-size: 1.15rem; font-weight: 900; letter-spacing: 0.04em;
+      color: var(--copper-light); text-transform: uppercase;
+    }
+    .brand-sub { font-size: 0.85rem; color: var(--muted); font-weight: 700; letter-spacing: 0.06em; }
+
+    .auth-tabs {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 6px;
+      background: var(--bg); padding: 4px; border-radius: 10px;
+      border: 1px solid var(--border); margin-bottom: 16px;
+    }
+    .auth-tabs button { padding: 8px; background: transparent; color: var(--muted); font-weight: 700; }
+    .auth-tabs button.active { background: var(--copper); color: #111317; }
+
+    .field { margin-bottom: 12px; }
+    .field label { display: block; font-size: 0.82rem; color: var(--muted); margin-bottom: 5px; }
+    .field input, .field select, .field textarea {
+      width: 100%; background: var(--bg-2); border: 1px solid var(--border);
+      border-radius: 8px; padding: 9px 11px; outline: none;
+    }
+    .field input:focus, .field select:focus, .field textarea:focus { border-color: var(--copper-light); }
+
+    .btn-primary {
+      width: 100%;
+      background: linear-gradient(135deg, var(--copper-light), var(--copper));
+      color: #111317; font-weight: 800; padding: 10px 14px; letter-spacing: 0.02em;
+    }
+    .btn-primary:hover { filter: brightness(1.06); }
+    .btn-secondary {
+      background: var(--surface-2); border: 1px solid var(--border);
+      padding: 8px 12px; font-size: 0.88rem;
+    }
+    .btn-secondary:hover { border-color: var(--copper); color: var(--copper-light); }
+    .btn-ok { background: var(--ok); color: #052e16; font-weight: 800; padding: 9px 12px; }
+    .btn-danger {
+      background: rgba(239,68,68,0.16); color: #fca5a5;
+      border: 1px solid rgba(239,68,68,0.45); padding: 6px 10px; font-size: 0.82rem;
+    }
+    .demo-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 14px; }
+    .demo-row button {
+      background: var(--bg-2); border: 1px solid var(--border);
+      color: var(--muted); padding: 7px 4px; font-size: 0.74rem;
+    }
+    .demo-row button:hover { color: var(--copper-light); border-color: var(--copper); }
+    .err { color: #fca5a5; font-size: 0.84rem; margin-bottom: 10px; }
+
+    /* HEADER */
+    header {
+      position: sticky; top: 0; z-index: 20;
+      background: rgba(17, 19, 23, 0.95); backdrop-filter: blur(8px);
+      border-bottom: 2px solid var(--copper);
+      padding: 12px 18px; display: flex; align-items: center;
+      justify-content: space-between; gap: 10px; flex-wrap: wrap;
+    }
+    .badge {
+      font-size: 0.75rem; padding: 4px 10px; border-radius: 999px;
+      background: var(--surface-2); border: 1px solid var(--copper);
+      color: var(--copper-light); font-weight: 700;
+    }
+    main { max-width: 1180px; margin: 0 auto; padding: 18px; }
+    .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+    .tab {
+      background: var(--surface); border: 1px solid var(--border);
+      padding: 8px 14px; font-weight: 700;
+    }
+    .tab.active {
+      background: linear-gradient(135deg, var(--copper-light), var(--copper));
+      color: #111317; border-color: var(--copper-light);
+    }
+    .toolbar { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 16px; }
+    .toolbar input, .toolbar select {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 8px; padding: 9px 12px;
+    }
+    .toolbar input { flex: 1; min-width: 220px; }
+
+    /* CATALOG */
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(235px, 1fr)); gap: 14px; }
+    .card {
+      background: linear-gradient(180deg, var(--surface), var(--bg-2));
+      border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 12px; display: flex; flex-direction: column;
+      justify-content: space-between; gap: 10px; position: relative;
+    }
+    .card:hover { border-color: var(--copper); }
+    .thumb {
+      width: 100%; height: 135px; object-fit: cover; border-radius: 8px;
+      background: var(--surface-2); border: 1px solid var(--border);
+    }
+    .offer-tag {
+      position: absolute; top: 18px; left: 18px; background: var(--offer); color: #fff;
+      font-size: 0.72rem; font-weight: 800; padding: 3px 8px; border-radius: 999px;
+    }
+    .cat { font-size: 0.72rem; color: var(--copper-light); font-weight: 800; text-transform: uppercase; }
+    .sku { font-size: 0.76rem; color: var(--muted); }
+    .price-row { display: flex; align-items: baseline; gap: 8px; margin-top: 4px; flex-wrap: wrap; }
+    .price { font-size: 1.12rem; font-weight: 900; color: #fff; }
+    .old-price { font-size: 0.85rem; color: var(--muted); text-decoration: line-through; }
+    .offer-text { font-size: 0.78rem; color: var(--copper-light); font-weight: 700; }
+
+    /* PANELS & TABLES */
+    .panel {
+      background: linear-gradient(180deg, var(--surface), var(--bg-2));
+      border: 1px solid var(--border); border-top: 3px solid var(--copper);
+      border-radius: var(--radius); padding: 16px; margin-bottom: 16px;
+    }
+    .two-col { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 16px; }
+    .three-col { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+    th, td { text-align: left; padding: 8px; border-bottom: 1px solid var(--border); vertical-align: middle; }
+    th { color: var(--copper-light); font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.04em; }
+    td img { width: 44px; height: 44px; object-fit: cover; border-radius: 6px; background: var(--surface-2); }
+    .inline-edit { width: 92px; background: var(--bg); border: 1px solid var(--border); border-radius: 6px; padding: 4px 6px; font-size: 0.82rem; }
+
+    /* ORDERS */
+    .order-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-left: 4px solid var(--copper); border-radius: var(--radius);
+      padding: 16px; margin-bottom: 14px;
+    }
+    .order-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
+    .progress { height: 7px; background: var(--bg); border-radius: 999px; overflow: hidden; margin-bottom: 12px; }
+    .progress > div { height: 100%; background: linear-gradient(90deg, var(--copper), var(--ok)); }
+    .item-row { display: grid; grid-template-columns: 1fr auto; gap: 10px; align-items: center; padding: 9px 0; border-top: 1px solid var(--border); }
+    @media (max-width: 640px) { .item-row { grid-template-columns: 1fr; } }
+    .status-btns { display: flex; gap: 6px; flex-wrap: wrap; }
+    .st-btn { padding: 5px 9px; font-size: 0.78rem; background: var(--bg); border: 1px solid var(--border); color: var(--muted); }
+    .st-btn.on-pendiente { background: #3a4250; color: #fff; border-color: var(--steel); }
+    .st-btn.on-listo { background: rgba(34,197,94,0.2); color: #86efac; border-color: var(--ok); }
+    .st-btn.on-falta { background: rgba(239,68,68,0.2); color: #fca5a5; border-color: var(--danger); }
+    .obs-input { margin-top: 6px; width: 100%; background: var(--bg); border: 1px solid var(--border); border-radius: 6px; padding: 6px 9px; font-size: 0.82rem; }
+
+    /* DRAWER & PDF */
+    .backdrop { position: fixed; inset: 0; background: rgba(0,0,0,0.68); z-index: 40; display: flex; justify-content: flex-end; }
+    .drawer { width: 100%; max-width: 400px; height: 100%; background: var(--surface); border-left: 2px solid var(--copper); padding: 18px; display: flex; flex-direction: column; }
+    .drawer-items { flex: 1; overflow-y: auto; margin: 12px 0; }
+    .cart-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 9px 0; border-bottom: 1px solid var(--border); }
+    .qty { display: flex; align-items: center; gap: 6px; }
+    .qty button { width: 26px; height: 26px; background: var(--bg); border: 1px solid var(--border); }
+    .pdf-box { background: #fff; color: #111317; border-radius: 12px; padding: 20px; margin-top: 12px; }
+    .pdf-box table th, .pdf-box table td { border-color: #cbd5e1; color: #111317; }
+    @media print {
+      header, .tabs, .toolbar, .no-print, .backdrop { display: none !important; }
+      body { background: #fff; color: #000; }
+      .order-card, .panel, .pdf-box { background: #fff; color: #000; border-color: #cbd5e1; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- AUTH -->
+  <section id="loginView" class="login-wrap">
+    <div class="login-card">
+      <div class="brand">
+        <div class="logo-emblem" aria-label="Logo Distribuidora Lucero">
+          <svg viewBox="0 0 100 100" width="64" height="64">
+            <circle cx="50" cy="50" r="45" fill="none" stroke="#d9823b" stroke-width="5"/>
+            <path d="M50 8 L55 24 L71 26 L58 36 L62 52 L50 43 L38 52 L42 36 L29 26 L45 24 Z" fill="#f0a45d"/>
+            <path d="M24 68 L42 50 L50 58 L72 36" fill="none" stroke="#9aa7b8" stroke-width="6" stroke-linecap="round"/>
+            <circle cx="50" cy="68" r="10" fill="none" stroke="#d9823b" stroke-width="4"/>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-sub">DISTRIBUIDORA</div>
+          <div class="brand-title">LUCERO</div>
+          <div style="font-size:0.84rem;color:var(--text);font-weight:700;">1168843269</div>
+        </div>
+      </div>
+
+      <div class="auth-tabs">
+        <button id="authTabLogin" class="active" onclick="setAuthMode('login')">Iniciar sesión</button>
+        <button id="authTabRegister" onclick="setAuthMode('register')">Crear cuenta</button>
+      </div>
+
+      <div id="authMsg" class="err hidden"></div>
+
+      <div id="formLogin">
+        <div class="field"><label>Usuario</label><input id="uInput" type="text" placeholder="Ej: editor" /></div>
+        <div class="field"><label>Contraseña</label><input id="pInput" type="password" placeholder="Tu contraseña" /></div>
+        <button class="btn-primary" onclick="login()">Ingresar</button>
+        <div class="demo-row">
+          <button onclick="quickLogin('editor','editor2026')">Editor</button>
+          <button onclick="quickLogin('encargado','lucero2026')">Encargado</button>
+          <button onclick="quickLogin('empleado','1234')">Empleado</button>
+          <button onclick="quickLogin('cliente','1234')">Cliente</button>
+        </div>
+      </div>
+
+      <div id="formRegister" class="hidden">
+        <div class="field"><label>Nombre completo / Empresa</label><input id="rName" type="text" placeholder="Ej: Juan Pérez / Obra" /></div>
+        <div class="field"><label>Usuario</label><input id="rUser" type="text" placeholder="Ej: juanperez" /></div>
+        <div class="field"><label>Contraseña</label><input id="rPass" type="password" placeholder="Mínimo 4 caracteres" /></div>
+        <div class="field">
+          <label>Tipo de cuenta</label>
+          <select id="rRole">
+            <option value="cliente">Cliente</option>
+            <option value="empleado">Empleado</option>
+          </select>
+        </div>
+        <button class="btn-ok" style="width:100%;" onclick="registerUser()">Crear mi cuenta e ingresar</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- APP -->
+  <section id="appView" class="hidden">
+    <header>
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+        <div class="logo-emblem-sm" aria-label="Logo Distribuidora Lucero">
+          <svg viewBox="0 0 100 100" width="38" height="38">
+            <circle cx="50" cy="50" r="45" fill="none" stroke="#d9823b" stroke-width="6"/>
+            <path d="M50 10 L55 26 L71 28 L58 38 L62 54 L50 45 L38 54 L42 38 L29 28 L45 26 Z" fill="#f0a45d"/>
+            <circle cx="50" cy="68" r="9" fill="none" stroke="#9aa7b8" stroke-width="5"/>
+          </svg>
+        </div>
+        <div>
+          <strong style="color:var(--copper-light);letter-spacing:0.03em;">DISTRIBUIDORA LUCERO</strong>
+          <div style="font-size:0.74rem;color:var(--muted);">1168843269</div>
+        </div>
+        <span id="userBadge" class="badge"></span>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;" class="no-print">
+        <button class="btn-secondary" onclick="openCart()">Pedido (<span id="cartCount">0</span>)</button>
+        <button class="btn-secondary" onclick="logout()">Cerrar sesión</button>
+      </div>
+    </header>
+
+    <main>
+      <div class="tabs no-print">
+        <button class="tab active" data-t="catalog" onclick="setTab('catalog')">Catálogo</button>
+        <button id="tabEditorBtn" class="tab hidden" data-t="editor" onclick="setTab('editor')">Editor (Artículos, Ofertas y Fotos)</button>
+        <button id="tabOrdersBtn" class="tab hidden" data-t="orders" onclick="setTab('orders')">Supervisión de Pedidos</button>
+        <button id="tabUsersBtn" class="tab hidden" data-t="users" onclick="setTab('users')">Usuarios</button>
+      </div>
+
+      <!-- CATALOGO -->
+      <section id="view-catalog">
+        <div class="toolbar no-print">
+          <input id="qInput" type="text" placeholder="Buscar por nombre o SKU..." oninput="renderCatalog()" />
+          <select id="catSelect" onchange="renderCatalog()">
+            <option value="Todos">Todos los rubros</option>
+            <option value="Eléctrica">Eléctrica</option>
+            <option value="Herramientas">Herramientas</option>
+            <option value="Ferretería">Ferretería</option>
+            <option value="Plomería">Plomería</option>
+            <option value="Pinturería">Pinturería</option>
+            <option value="Seguridad">Seguridad</option>
+          </select>
+          <select id="offerSelect" onchange="renderCatalog()">
+            <option value="all">Todos los precios</option>
+            <option value="offers">Solo en oferta</option>
+          </select>
+        </div>
+        <div id="catalogGrid" class="grid"></div>
+      </section>
+
+      <!-- EDITOR -->
+      <section id="view-editor" class="hidden">
+        <div class="two-col">
+          <div class="panel">
+            <h3 style="margin-bottom:10px;color:var(--copper-light);">Nuevo / Editar artículo</h3>
+            <input id="editId" type="hidden" />
+            <div class="three-col">
+              <div class="field"><label>SKU</label><input id="pSku" type="text" placeholder="FE-500" /></div>
+              <div class="field">
+                <label>Rubro</label>
+                <select id="pCat">
+                  <option>Ferretería</option><option>Eléctrica</option><option>Herramientas</option>
+                  <option>Plomería</option><option>Pinturería</option><option>Seguridad</option>
+                </select>
+              </div>
+              <div class="field"><label>Precio normal ($)</label><input id="pPrice" type="number" placeholder="10000" /></div>
+            </div>
+            <div class="field"><label>Nombre del artículo</label><input id="pName" type="text" placeholder="Ej: Amoladora angular 850W" /></div>
+            <div class="three-col">
+              <div class="field"><label>Precio oferta ($)</label><input id="pOfferPrice" type="number" placeholder="8500" /></div>
+              <div class="field"><label>Etiqueta oferta</label><input id="pOfferLabel" type="text" placeholder="-15% / Promo" /></div>
+              <div class="field"><label>URL foto</label><input id="pImgUrl" type="text" placeholder="https://..." /></div>
+            </div>
+            <div class="field"><label>Subir foto desde compu/celu</label><input id="pFile" type="file" accept="image/*" /></div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button class="btn-ok" onclick="saveProduct()">Guardar artículo</button>
+              <button class="btn-secondary" onclick="clearEditorForm()">Limpiar</button>
+            </div>
+          </div>
+
+          <div class="panel">
+            <h3 style="margin-bottom:10px;color:var(--copper-light);">Carga masiva CSV / Respaldo JSON</h3>
+            <p style="font-size:0.8rem;color:var(--muted);margin-bottom:8px;">
+              Formato: <code>SKU;Nombre;Rubro;Precio;PrecioOferta;EtiquetaOferta;URL_Foto</code>
+            </p>
+            <textarea id="csvInput" rows="6" placeholder="FE-901;Bisagra munición 3&quot;;Ferretería;5000;4200;Promo;&#10;EL-902;Toma doble exterior;Eléctrica;6200;;;"></textarea>
+            <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;">
+              <button class="btn-primary" style="width:auto;" onclick="applyCSV()">Aplicar lista</button>
+              <button class="btn-secondary" onclick="exportCatalogJSON()">Exportar (.json)</button>
+              <label class="btn-secondary" style="display:inline-flex;align-items:center;gap:6px;">
+                Importar (.json)
+                <input type="file" accept=".json" class="hidden" onchange="importCatalogJSON(event)" />
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel table-wrap">
+          <h3 style="margin-bottom:10px;color:var(--copper-light);">Catálogo editable (<span id="prodCount">0</span>)</h3>
+          <table>
+            <thead><tr><th>Foto</th><th>SKU</th><th>Producto</th><th>Rubro</th><th>Precio</th><th>Oferta</th><th>Acciones</th></tr></thead>
+            <tbody id="prodTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- SUPERVISION -->
+      <section id="view-orders" class="hidden">
+        <div class="toolbar no-print">
+          <button class="btn-secondary" onclick="exportOrdersJSON()">Exportar pedidos (.json)</button>
+          <label class="btn-secondary" style="display:inline-flex;align-items:center;gap:6px;">
+            Importar pedidos (.json)
+            <input type="file" accept=".json" class="hidden" onchange="importOrdersJSON(event)" />
+          </label>
+          <button class="btn-secondary" onclick="savePDF('orders')">Guardar / Imprimir PDF</button>
+          <button class="btn-secondary" onclick="sendMissingWA()">WhatsApp faltantes</button>
+        </div>
+
+        <div id="newOrderBox" class="panel hidden no-print">
+          <h3 style="margin-bottom:10px;color:var(--copper-light);">Crear pedido para armar</h3>
+          <div class="two-col">
+            <div class="field"><label>Cliente / Obra</label><input id="noClient" type="text" placeholder="Ej: Obra San Martín" /></div>
+            <div class="field"><label>Prioridad</label><select id="noPrio"><option>Normal</option><option>Urgente</option></select></div>
+          </div>
+          <div class="field"><label>Ítems (uno por línea)</label><textarea id="noItems" rows="3" placeholder="10 x Disco corte 115mm"></textarea></div>
+          <button class="btn-ok" onclick="addOrder()">Enviar a depósito</button>
+        </div>
+        <div id="ordersList"></div>
+      </section>
+
+      <!-- USUARIOS -->
+      <section id="view-users" class="hidden">
+        <div class="two-col">
+          <div class="panel">
+            <h3 style="margin-bottom:10px;color:var(--copper-light);">Crear usuario con rol</h3>
+            <div class="field"><label>Nombre</label><input id="admName" type="text" placeholder="Ej: Carlos Gómez" /></div>
+            <div class="three-col">
+              <div class="field"><label>Usuario</label><input id="admUser" type="text" placeholder="carlos" /></div>
+              <div class="field"><label>Contraseña</label><input id="admPass" type="text" placeholder="clave123" /></div>
+              <div class="field">
+                <label>Rol</label>
+                <select id="admRole">
+                  <option value="cliente">Cliente</option>
+                  <option value="empleado">Empleado</option>
+                  <option value="editor">Editor</option>
+                  <option value="encargado">Encargado</option>
+                </select>
+              </div>
+            </div>
+            <button class="btn-ok" onclick="adminCreateUser()">Guardar usuario</button>
+          </div>
+          <div class="panel table-wrap">
+            <h3 style="margin-bottom:10px;color:var(--copper-light);">Usuarios registrados</h3>
+            <table>
+              <thead><tr><th>Usuario</th><th>Nombre</th><th>Rol</th><th>Acción</th></tr></thead>
+              <tbody id="usersTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+  </section>
+
+  <!-- CARRITO -->
+  <div id="drawer" class="backdrop hidden" onclick="if(event.target===this) closeCart()">
+    <div class="drawer">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <h3 style="color:var(--copper-light);">Armar Pedido</h3>
+        <button class="btn-secondary" onclick="closeCart()">Cerrar</button>
+      </div>
+      <div id="cartItems" class="drawer-items"></div>
+      <div class="field"><label>Cliente / Observación</label><input id="cartNote" type="text" placeholder="Nombre o dirección" /></div>
+      <div style="display:flex;justify-content:space-between;font-weight:800;font-size:1.1rem;margin-bottom:10px;">
+        <span>Total</span><span id="cartTotal">$0</span>
+      </div>
+      <div style="display:grid;gap:8px;">
+        <button class="btn-ok" onclick="sendCartWA()">Enviar por WhatsApp</button>
+        <button class="btn-primary" onclick="submitCartToOrders()">Mandar a Supervisión / Depósito</button>
+        <button class="btn-secondary" onclick="savePDF('cart')">Guardar / Imprimir PDF del pedido</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PDF MODAL -->
+  <div id="pdfModal" class="backdrop hidden" style="justify-content:center;align-items:center;padding:16px;" onclick="if(event.target===this) closePDF()">
+    <div style="width:100%;max-width:740px;max-height:92vh;overflow-y:auto;background:var(--surface);border:2px solid var(--copper);border-radius:14px;padding:16px;">
+      <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;" class="no-print">
+        <strong>Vista previa para Guardar como PDF</strong>
+        <div style="display:flex;gap:8px;">
+          <button class="btn-ok" onclick="window.print()">Abrir diálogo PDF / Imprimir</button>
+          <button class="btn-secondary" onclick="closePDF()">Cerrar</button>
+        </div>
+      </div>
+      <div id="pdfContent" class="pdf-box"></div>
+    </div>
+  </div>
+
+  <script>
+    const WA_NUMBER = "5491168843269";
+    const ROLE_LABELS = { editor: "Editor", encargado: "Encargado", empleado: "Empleado", cliente: "Cliente" };
+    const DEFAULT_USERS = [
+      { user: "editor",    pass: "editor2026", name: "Editor Principal",   role: "editor" },
+      { user: "encargado", pass: "lucero2026", name: "Encargado Depósito", role: "encargado" },
+      { user: "empleado",  pass: "1234",       name: "Operario Depósito",  role: "empleado" },
+      { user: "cliente",   pass: "1234",       name: "Cliente Mostrador",  role: "cliente" }
+    ];
+    function svgPhoto(label, bg) {
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="320" height="180"><rect width="100%" height="100%" fill="${bg}"/><text x="50%" y="52%" dominant-baseline="middle" text-anchor="middle" fill="#f0a45d" font-family="Arial,sans-serif" font-size="22" font-weight="bold">${label}</text></svg>`;
+      return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+    }
+    const DEFAULT_CATALOG = [
+      { id: 1, sku: "EL-001", name: "Cable unipolar 2.5mm x 100m", cat: "Eléctrica", price: 68500, offerPrice: 62000, offerLabel: "Oferta", img: svgPhoto("CABLE 2.5mm", "#1f242d") },
+      { id: 2, sku: "EL-002", name: "Térmica bipolar 25A", cat: "Eléctrica", price: 11200, offerPrice: 0, offerLabel: "", img: svgPhoto("TERMICA 25A", "#1f242d") },
+      { id: 3, sku: "HE-001", name: "Disco corte fino 115mm", cat: "Herramientas", price: 1650, offerPrice: 1350, offerLabel: "Promo", img: svgPhoto("DISCO 115mm", "#2c1e16") },
+      { id: 4, sku: "FE-001", name: "Tornillo T2 x100", cat: "Ferretería", price: 3200, offerPrice: 0, offerLabel: "", img: svgPhoto("TORNILLO T2", "#282f3b") },
+      { id: 5, sku: "PL-001", name: "Caño fusión 25mm x 4m", cat: "Plomería", price: 9400, offerPrice: 0, offerLabel: "", img: svgPhoto("FUSION 25mm", "#1c262b") },
+      { id: 6, sku: "PI-001", name: "Látex interior 20L", cat: "Pinturería", price: 79000, offerPrice: 71000, offerLabel: "-10%", img: svgPhoto("LATEX 20L", "#2a202b") }
+    ];
+    const DEFAULT_ORDERS = [
+      { id: "PED-101", client: "Obra Belgrano 450", priority: "Urgente", status: "En armado", items: [{ name: "2 x Cable unipolar 2.5mm x 100m", state: "listo", note: "" }] }
+    ];
+    const bus = new BroadcastChannel("dl_lucero_sync");
+    let currentUser = null, cart = [];
+    let users = JSON.parse(localStorage.getItem("dl_users_v1") || "null") || DEFAULT_USERS;
+    let catalog = JSON.parse(localStorage.getItem("dl_catalog_v5") || "null") || DEFAULT_CATALOG;
+    let orders = JSON.parse(localStorage.getItem("dl_orders_v5") || "null") || DEFAULT_ORDERS;
+    const fmt = n => "$" + Number(n || 0).toLocaleString("es-AR");
+    const effectivePrice = p => (p.offerPrice && Number(p.offerPrice) > 0 && Number(p.offerPrice) < Number(p.price)) ? Number(p.offerPrice) : Number(p.price);
+    function persist(syncOrders = false) {
+      localStorage.setItem("dl_users_v1", JSON.stringify(users));
+      localStorage.setItem("dl_catalog_v5", JSON.stringify(catalog));
+      localStorage.setItem("dl_orders_v5", JSON.stringify(orders));
+      if (syncOrders) bus.postMessage({ type: "orders_updated" });
+    }
+    bus.onmessage = ev => { if (ev.data?.type === "orders_updated") { orders = JSON.parse(localStorage.getItem("dl_orders_v5") || "[]"); renderOrders(); } };
+    function setAuthMode(mode) { authTabLogin.classList.toggle("active", mode === "login"); authTabRegister.classList.toggle("active", mode === "register"); formLogin.classList.toggle("hidden", mode !== "login"); formRegister.classList.toggle("hidden", mode !== "register"); authMsg.classList.add("hidden"); }
+    function showAuthMsg(msg) { authMsg.textContent = msg; authMsg.classList.remove("hidden"); }
+    function quickLogin(u, p) { setAuthMode("login"); uInput.value = u; pInput.value = p; login(); }
+    function login() { const u = uInput.value.trim().toLowerCase(), p = pInput.value; const found = users.find(x => x.user.toLowerCase() === u && x.pass === p); if (!found) return showAuthMsg("Usuario o contraseña incorrectos."); enterApp(found); }
+    function registerUser() { const name = rName.value.trim(), user = rUser.value.trim().toLowerCase(), pass = rPass.value, role = rRole.value === "empleado" ? "empleado" : "cliente"; if (!name || !user || pass.length < 4) return showAuthMsg("Completá nombre, usuario y contraseña (mín. 4 caracteres)."); if (users.some(x => x.user.toLowerCase() === user)) return showAuthMsg("Ese usuario ya existe."); const newU = { user, pass, name, role }; users.push(newU); persist(false); rName.value = ""; rUser.value = ""; rPass.value = ""; enterApp(newU); }
+    function enterApp(uObj) { currentUser = uObj; loginView.classList.add("hidden"); appView.classList.remove("hidden"); userBadge.textContent = `${uObj.name} · ${ROLE_LABELS[uObj.role] || uObj.role}`; const canEdit = uObj.role === "editor" || uObj.role === "encargado"; const canOrders = uObj.role === "encargado" || uObj.role === "empleado"; const canUsers = uObj.role === "encargado"; tabEditorBtn.classList.toggle("hidden", !canEdit); tabOrdersBtn.classList.toggle("hidden", !canOrders); tabUsersBtn.classList.toggle("hidden", !canUsers); newOrderBox.classList.toggle("hidden", uObj.role !== "encargado"); renderCatalog(); renderEditorTable(); renderOrders(); renderUsersTable(); setTab(uObj.role === "editor" ? "editor" : "catalog"); }
+    function logout() { currentUser = null; appView.classList.add("hidden"); loginView.classList.remove("hidden"); }
+    function setTab(t) { document.querySelectorAll(".tab").forEach(b => b.classList.toggle("active", b.dataset.t === t)); ["catalog", "editor", "orders", "users"].forEach(k => document.getElementById("view-" + k).classList.toggle("hidden", k !== t)); }
+    function adminCreateUser() { const name = admName.value.trim(), user = admUser.value.trim().toLowerCase(), pass = admPass.value.trim(), role = admRole.value; if (!name || !user || pass.length < 4) return alert("Completá nombre, usuario y contraseña."); if (users.some(x => x.user.toLowerCase() === user)) return alert("Ese usuario ya existe."); users.push({ user, pass, name, role }); persist(false); admName.value = ""; admUser.value = ""; admPass.value = ""; renderUsersTable(); }
+    function deleteUser(i) { const target = users[i]; if (!target || target.user === currentUser?.user) return alert("No podés borrar tu sesión activa."); users.splice(i, 1); persist(false); renderUsersTable(); }
+    function renderUsersTable() { usersTableBody.innerHTML = users.map((u, i) => `<tr><td><strong>${u.user}</strong></td><td>${u.name}</td><td>${ROLE_LABELS[u.role] || u.role}</td><td><button class="btn-danger" onclick="deleteUser(${i})">Borrar</button></td></tr>`).join(""); }
+    function renderCatalog() { const q = qInput.value.toLowerCase(), cat = catSelect.value, onlyOff = offerSelect.value === "offers"; const list = catalog.filter(p => (cat === "Todos" || p.cat === cat) && (!onlyOff || (p.offerPrice && p.offerPrice > 0 && p.offerPrice < p.price)) && (p.name.toLowerCase().includes(q) || p.sku.toLowerCase().includes(q))); catalogGrid.innerHTML = list.map(p => { const hasOff = p.offerPrice && Number(p.offerPrice) > 0 && Number(p.offerPrice) < Number(p.price); return `<div class="card"><div>${hasOff ? `<span class="offer-tag">${p.offerLabel || "OFERTA"}</span>` : ""}<img class="thumb" src="${p.img || svgPhoto(p.sku, '#282f3b')}" alt="${p.name}" /><div class="cat" style="margin-top:8px;">${p.cat}</div><div style="font-weight:700;margin:2px 0;">${p.name}</div><div class="sku">SKU: ${p.sku}</div><div class="price-row"><span class="price">${fmt(effectivePrice(p))}</span>${hasOff ? `<span class="old-price">${fmt(p.price)}</span>` : ""}</div>${hasOff && p.offerLabel ? `<div class="offer-text">${p.offerLabel}</div>` : ""}</div><button class="btn-primary no-print" onclick="addCart(${p.id})">Agregar</button></div>`; }).join(""); }
+    function clearEditorForm() { editId.value = ""; pSku.value = ""; pName.value = ""; pPrice.value = ""; pOfferPrice.value = ""; pOfferLabel.value = ""; pImgUrl.value = ""; pFile.value = ""; }
+    function loadIntoEditor(id) { const p = catalog.find(x => x.id === id); if (!p) return; editId.value = p.id; pSku.value = p.sku; pCat.value = p.cat; pName.value = p.name; pPrice.value = p.price; pOfferPrice.value = p.offerPrice || ""; pOfferLabel.value = p.offerLabel || ""; pImgUrl.value = p.img?.startsWith("http") ? p.img : ""; window.scrollTo({ top: 0, behavior: "smooth" }); }
+    function saveProduct() { const name = pName.value.trim(), price = Number(pPrice.value) || 0; if (!name || price <= 0) return alert("Completá nombre y precio válido."); const sku = pSku.value.trim() || "FE-NEW", offerPrice = Number(pOfferPrice.value) || 0, offerLabel = pOfferLabel.value.trim(); const existing = catalog.find(x => String(x.id) === String(editId.value)); const file = pFile.files?.[0]; const commit = (imgVal) => { const item = { id: existing ? existing.id : Date.now(), sku, name, cat: pCat.value, price, offerPrice, offerLabel, img: imgVal }; if (existing) catalog = catalog.map(x => x.id === existing.id ? item : x); else catalog.unshift(item); persist(false); clearEditorForm(); renderCatalog(); renderEditorTable(); alert("Artículo guardado."); }; if (file) { const r = new FileReader(); r.onload = () => commit(r.result); r.readAsDataURL(file); } else if (pImgUrl.value.trim()) commit(pImgUrl.value.trim()); else commit(existing?.img || svgPhoto(sku, "#282f3b")); }
+    function applyCSV() { const lines = csvInput.value.split("\n").map(l => l.trim()).filter(Boolean); if (!lines.length) return alert("Pegá al menos una línea."); lines.forEach(line => { const [sku, name, cat, price, offerPrice, offerLabel, img] = line.split(";").map(s => (s || "").trim()); if (!name) return; const idx = catalog.findIndex(p => sku && p.sku && p.sku.toLowerCase() === sku.toLowerCase()); const item = { id: idx >= 0 ? catalog[idx].id : Date.now() + Math.random(), sku: sku || "GEN", name, cat: cat || "Ferretería", price: Number(price) || 0, offerPrice: Number(offerPrice) || 0, offerLabel: offerLabel || "", img: img || (idx >= 0 ? catalog[idx].img : svgPhoto(sku || "ITEM", "#282f3b")) }; if (idx >= 0) catalog[idx] = item; else catalog.unshift(item); }); persist(false); renderCatalog(); renderEditorTable(); alert("Lista aplicada."); }
+    function renderEditorTable() { prodCount.textContent = catalog.length; prodTableBody.innerHTML = catalog.map((p, i) => `<tr><td><img src="${p.img || svgPhoto(p.sku, '#282f3b')}" alt="" /></td><td>${p.sku}</td><td><strong>${p.name}</strong></td><td>${p.cat}</td><td><input class="inline-edit" type="number" value="${p.price}" onchange="quickUpdatePrice(${i}, this.value)" /></td><td><input class="inline-edit" type="number" placeholder="Oferta" value="${p.offerPrice || ""}" onchange="quickUpdateOffer(${i}, this.value)" /></td><td style="display:flex;gap:6px;flex-wrap:wrap;"><button class="btn-secondary" onclick="loadIntoEditor(${p.id})">Editar / Foto</button><button class="btn-danger" onclick="delProd(${i})">Borrar</button></td></tr>`).join(""); }
+    function quickUpdatePrice(i, v) { catalog[i].price = Number(v) || 0; persist(false); renderCatalog(); }
+    function quickUpdateOffer(i, v) { catalog[i].offerPrice = Number(v) || 0; persist(false); renderCatalog(); }
+    function delProd(i) { catalog.splice(i, 1); persist(false); renderCatalog(); renderEditorTable(); }
+    function addCart(id) { const p = catalog.find(x => x.id === id); const unit = effectivePrice(p); const ex = cart.find(x => x.id === id); if (ex) ex.qty++; else cart.push({ ...p, price: unit, qty: 1 }); drawCart(); }
+    function chgQty(id, d) { const i = cart.findIndex(x => x.id === id); if (i < 0) return; cart[i].qty += d; if (cart[i].qty <= 0) cart.splice(i, 1); drawCart(); }
+    function drawCart() { cartCount.textContent = cart.reduce((a, b) => a + b.qty, 0); if (!cart.length) { cartItems.innerHTML = '<p style="color:var(--muted);">Sin productos.</p>'; cartTotal.textContent = "$0"; return; } cartItems.innerHTML = cart.map(c => `<div class="cart-row"><div><div style="font-weight:600;font-size:0.88rem;">${c.name}</div><div style="font-size:0.78rem;color:var(--muted);">${fmt(c.price)} c/u</div></div><div class="qty"><button onclick="chgQty(${c.id},-1)">-</button><span>${c.qty}</span><button onclick="chgQty(${c.id},1)">+</button></div></div>`).join(""); cartTotal.textContent = fmt(cart.reduce((a, b) => a + b.price * b.qty, 0)); }
+    function openCart() { drawCart(); drawer.classList.remove("hidden"); }
+    function closeCart() { drawer.classList.add("hidden"); }
+    function sendCartWA() { if (!cart.length) return alert("Agregá productos."); const lines = cart.map(c => `- ${c.qty} x ${c.name} (${fmt(c.price * c.qty)})`); const total = fmt(cart.reduce((a, b) => a + b.price * b.qty, 0)); window.open(`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(`Distribuidora Lucero — Pedido:\n${lines.join("\n")}\nTotal: ${total}\n${cartNote.value ? "Nota: " + cartNote.value : ""}`)}`, "_blank"); }
+    function submitCartToOrders() { if (!cart.length) return alert("Agregá productos."); orders.unshift({ id: "PED-" + (100 + orders.length + 1), client: cartNote.value.trim() || currentUser?.name || "Cliente Web", priority: "Normal", status: "En armado", items: cart.map(c => ({ name: `${c.qty} x ${c.name}`, state: "pendiente", note: "" })) }); cart = []; cartNote.value = ""; persist(true); drawCart(); closeCart(); renderOrders(); alert("Pedido enviado a supervisión."); }
+    function addOrder() { const client = noClient.value.trim(), lines = noItems.value.split("\n").map(s => s.trim()).filter(Boolean); if (!client || !lines.length) return alert("Completá cliente e ítems."); orders.unshift({ id: "PED-" + (100 + orders.length + 1), client, priority: noPrio.value, status: "En armado", items: lines.map(name => ({ name, state: "pendiente", note: "" })) }); noClient.value = ""; noItems.value = ""; persist(true); renderOrders(); }
+    function setItemState(oI, iI, st) { orders[oI].items[iI].state = st; persist(true); renderOrders(); }
+    function setItemNote(oI, iI, note) { orders[oI].items[iI].note = note; persist(true); }
+    function setOrderStatus(oI, st) { orders[oI].status = st; persist(true); renderOrders(); }
+    function removeOrder(oI) { if (currentUser?.role !== "encargado") return; orders.splice(oI, 1); persist(true); renderOrders(); }
+    function renderOrders() { const isEnc = currentUser?.role === "encargado"; ordersList.innerHTML = orders.map((o, oI) => { const done = o.items.filter(x => x.state === "listo").length, pct = o.items.length ? Math.round((done / o.items.length) * 100) : 0; return `<div class="order-card"><div class="order-head"><div><strong>${o.id} — ${o.client}</strong> (${o.priority})<div style="font-size:0.8rem;color:var(--muted);">${done}/${o.items.length} listos (${pct}%)</div></div><div style="display:flex;gap:6px;" class="no-print"><select onchange="setOrderStatus(${oI},this.value)" style="background:var(--bg);border:1px solid var(--border);border-radius:6px;padding:5px;">${["En armado","Observado por encargado","Listo para entrega"].map(s => `<option ${o.status===s?"selected":""}>${s}</option>`).join("")}</select>${isEnc ? `<button class="btn-danger" onclick="removeOrder(${oI})">Borrar</button>` : ""}</div></div><div class="progress"><div style="width:${pct}%"></div></div>${o.items.map((it, iI) => `<div class="item-row"><div><div>${it.name}</div><input class="obs-input" value="${it.note || ""}" placeholder="Corrección o aviso..." onchange="setItemNote(${oI},${iI},this.value)" /></div><div class="status-btns no-print"><button class="st-btn ${it.state==='pendiente'?'on-pendiente':''}" onclick="setItemState(${oI},${iI},'pendiente')">Pendiente</button><button class="st-btn ${it.state==='listo'?'on-listo':''}" onclick="setItemState(${oI},${iI},'listo')">Listo</button><button class="st-btn ${it.state==='falta'?'on-falta':''}" onclick="setItemState(${oI},${iI},'falta')">Falta</button></div></div>`).join("")}</div>`; }).join(""); }
+    function sendMissingWA() { const miss = []; orders.forEach(o => o.items.filter(i => i.state === "falta").forEach(i => miss.push(`- [${o.id}] ${i.name} ${i.note ? "(" + i.note + ")" : ""}`))); if (!miss.length) return alert("No hay faltantes."); window.open(`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent("Faltantes Distribuidora Lucero:\n" + miss.join("\n"))}`, "_blank"); }
+    function downloadJSON(data, name) { const b = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" }); const a = document.createElement("a"); a.href = URL.createObjectURL(b); a.download = name; a.click(); }
+    function exportCatalogJSON() { downloadJSON(catalog, "catalogo_lucero.json"); }
+    function exportOrdersJSON() { downloadJSON(orders, "pedidos_lucero.json"); }
+    function importCatalogJSON(ev) { const f = ev.target.files?.[0]; if (!f) return; const r = new FileReader(); r.onload = () => { catalog = JSON.parse(r.result); persist(false); renderCatalog(); renderEditorTable(); alert("Catálogo importado."); }; r.readAsText(f); }
+    function importOrdersJSON(ev) { const f = ev.target.files?.[0]; if (!f) return; const r = new FileReader(); r.onload = () => { orders = JSON.parse(r.result); persist(true); renderOrders(); alert("Pedidos importados."); }; r.readAsText(f); }
+    function savePDF(mode) { let html = `<h3>Distribuidora Lucero · 1168843269</h3><p style="font-size:0.85rem;margin-bottom:12px;">Fecha: ${new Date().toLocaleString("es-AR")}</p>`; if (mode === "cart") html += `<table><thead><tr><th>Cant</th><th>Producto</th><th>Subtotal</th></tr></thead><tbody>` + cart.map(c => `<tr><td>${c.qty}</td><td>${c.name}</td><td>${fmt(c.price * c.qty)}</td></tr>`).join("") + `</tbody></table><p style="margin-top:10px;font-weight:bold;">Total: ${fmt(cart.reduce((a,b)=>a+b.price*b.qty,0))}</p>`; else html += orders.map(o => `<div style="margin-bottom:14px;"><strong>${o.id} — ${o.client}</strong> (${o.status})<ul>` + o.items.map(i => `<li>${i.name} — <b>${i.state.toUpperCase()}</b> ${i.note ? "(" + i.note + ")" : ""}</li>`).join("") + `</ul></div>`).join(""); pdfContent.innerHTML = html; pdfModal.classList.remove("hidden"); }
+    function closePDF() { pdfModal.classList.add("hidden"); }
+  </script>
+</body>
+</html>
